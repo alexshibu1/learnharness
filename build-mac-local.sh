@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 
 rm -rf dist .next/standalone
 npm ci
+npm run plugins:setup
 npm run build
 node scripts/build-server.mjs
 
