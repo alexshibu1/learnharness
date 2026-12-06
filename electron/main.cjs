@@ -540,6 +540,14 @@ function installUpdateNow() {
 }
 
 function setupAutoUpdater() {
+	// Bedrock fork: never auto-update. Official releases would replace this
+	// ad-hoc build (and fail its signature check anyway). Update by rebasing
+	// the bedrock branch onto the new upstream tag and rebuilding locally.
+	if (process.env.LH_ALLOW_UPDATES !== "1") {
+		log("auto-update: bedrock fork — updater disabled");
+		reportUpdateStatus("disabled");
+		return;
+	}
 	if (!app.isPackaged) {
 		log("auto-update: dev build — updater disabled");
 		reportUpdateStatus("disabled");
